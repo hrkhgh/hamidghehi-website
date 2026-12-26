@@ -26,8 +26,6 @@
       color: inherit;
       text-decoration: none;
     }
-
-    /* Header / Navbar */
     header {
       max-width: 1100px;
       margin: 0 auto;
@@ -63,8 +61,6 @@
       border-bottom: 1.5px solid #0b2240;
       padding-bottom: 2px;
     }
-
-    /* Hero Section */
     .hero {
       max-width: 960px;
       margin: 0 auto;
@@ -86,8 +82,6 @@
       margin: 0 auto 48px;
       font-weight: 400;
     }
-
-    /* Two Featured Boxes (YouTube & Instagram) */
     .featured-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -149,8 +143,6 @@
       background-color: #1d4ed8;
       transform: translateY(-1px);
     }
-
-    /* Sections */
     section.content-section {
       max-width: 1000px;
       margin: 0 auto;
@@ -170,8 +162,6 @@
       font-size: 1rem;
       margin-bottom: 44px;
     }
-
-    /* Activities Grid */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -197,8 +187,6 @@
       font-size: 0.95rem;
       color: #475569;
     }
-
-    /* Footer / Contact */
     footer {
       background-color: #0b2240;
       color: #ffffff;
@@ -238,12 +226,81 @@
       font-size: 0.85rem;
       color: #94a3b8;
     }
-
     @media (max-width: 640px) {
-      .hero h1 {
-        font-size: 2.2rem;
-      }
-      header {
-        flex-direction: column;
-        text-align: center;
-      }
+      .hero h1 { font-size: 2.2rem; }
+      header { flex-direction: column; text-align: center; }
+      nav { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">Hamidreza Kheirkhah</a>
+    <nav>
+      <a href="#activities">Activities</a>
+      <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="tel:6472890583" class="nav-right">647-289-0583</a>
+  </header>
+
+  <main class="hero">
+    <h1>Building Community, Sharing Ideas &amp; Solving Real Problems</h1>
+    <p class="subtitle">
+      Hi, I’m Hamidreza Kheirkhah Ghehi—based in Richmond Hill. I share practical insights on technology, community initiatives, and everyday progress.
+    </p>
+
+    <div class="featured-grid">
+      <div class="featured-box">
+        <div>
+          <div class="featured-label label-yt">YouTube • @hamidrezatalks</div>
+          <h2>Watch My Latest Videos</h2>
+          <p>Bilingual videos covering local community stories, engineering, and practical knowledge.</p>
+        </div>
+        <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener" class="btn">Visit YouTube →</a>
+      </div>
+
+      <div class="featured-box">
+        <div>
+          <div class="featured-label label-ig">Instagram • @hamidghehi</div>
+          <h2>Follow Latest Reels</h2>
+          <p>Short videos, behind-the-scenes moments, and daily updates from the community.</p>
+        </div>
+        <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Visit Instagram →</a>
+      </div>
+    </div>
+  </main>
+
+  <section id="activities" class="content-section">
+    <h2 class="section-title">What I Focus On</h2>
+    <p class="section-subtitle">A quick look at my ongoing work and community involvement.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Community &amp; Civic Service</h3>
+        <p>Active in Richmond Hill neighborhood initiatives, environmental cleanups, tree planting, and local heritage advocacy.</p>
+      </div>
+      <div class="card">
+        <h3>Content &amp; Education</h3>
+        <p>Producing clear, grounded video content on YouTube, Instagram, and LinkedIn to share useful lessons and local stories.</p>
+      </div>
+      <div class="card">
+        <h3>Engineering &amp; Tech</h3>
+        <p>Background in telecommunications and electrical systems, with a focus on practical problem-solving and clean execution.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h2>Let’s Connect</h2>
+    <p>Questions or want to collaborate on a community project?</p>
+    <div class="contact-links">
+      <a href="tel:6472890583">📞 647-289-0583</a>
+      <a href="https://www.linkedin.com/in/hamid-ghehi-csm%C2%AE-79b2564b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="copyright">© 2026 Hamidreza Kheirkhah Ghehi. All rights reserved.</div>
+  </footer>
+</body>
+</html>
