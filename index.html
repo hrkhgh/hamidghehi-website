@@ -1,9 +1,12 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>حمیدرضا خیرخواه | در حال ساخت</title>
+  <title>Hamidreza Kheirkhah Ghehi | Under Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
       margin: 0;
@@ -11,51 +14,75 @@
       box-sizing: border-box;
     }
     body {
-      background-color: #0b2240; /* آبی سرمه‌ای شیک و همرنگ سایت قبلی */
+      background: linear-gradient(135deg, #071930 0%, #0b2545 50%, #133c6e 100%);
       color: #ffffff;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Poppins', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       text-align: center;
-      padding: 20px;
+      padding: 24px;
     }
     .container {
       max-width: 600px;
+      width: 100%;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #60a5fa;
+      margin-bottom: 16px;
     }
     h1 {
-      font-size: 2.8rem;
-      margin-bottom: 20px;
-      font-weight: bold;
-      letter-spacing: 1px;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      line-height: 1.2;
     }
     p {
-      font-size: 1.4rem;
-      margin-bottom: 30px;
+      font-size: 1.2rem;
+      font-weight: 300;
       color: #cbd5e1;
+      margin-bottom: 36px;
     }
     a.phone {
       display: inline-block;
-      background-color: #1d4ed8;
-      color: #ffffff;
+      background-color: #ffffff;
+      color: #0b2545;
       text-decoration: none;
-      font-size: 1.5rem;
-      font-weight: bold;
-      padding: 14px 32px;
-      border-radius: 10px;
-      direction: ltr;
-      transition: background-color 0.2s;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 14px 36px;
+      border-radius: 50px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
     a.phone:hover {
-      background-color: #2563eb;
+      background-color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+      a.phone {
+        font-size: 1.15rem;
+        padding: 12px 28px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>در حال ساخت</h1>
-    <p>سوال؟</p>
+    <div class="badge">Hamidreza Kheirkhah Ghehi</div>
+    <h1>Under Construction</h1>
+    <p>Questions? Feel free to reach out directly.</p>
     <a href="tel:6472890583" class="phone">647-289-0583</a>
   </div>
 </body>
