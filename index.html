@@ -143,6 +143,22 @@
       background-color: #1d4ed8;
       transform: translateY(-1px);
     }
+    .btn-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      align-items: center;
+    }
+    .sub-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #475569;
+      text-decoration: underline;
+    }
+    .sub-link:hover {
+      color: #0b2240;
+    }
     section.content-section {
       max-width: 1000px;
       margin: 0 auto;
@@ -267,7 +283,10 @@
           <h2>Follow Latest Reels</h2>
           <p>Short videos, behind-the-scenes moments, and daily updates from the community.</p>
         </div>
-        <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Visit Instagram →</a>
+        <div class="btn-actions">
+          <a href="https://www.instagram.com/p/DhWMJscSL3P/" target="_blank" rel="noopener" class="btn">Watch Featured Post →</a>
+          <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="sub-link">Follow @hamidghehi</a>
+        </div>
       </div>
     </div>
   </main>
