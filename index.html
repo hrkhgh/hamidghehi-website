@@ -198,7 +198,7 @@
       color: #475569;
     }
 
-    /* YouTube CTA Box */
+    /* Social CTA Box (Used for YouTube & Instagram) */
     .social-banner {
       background: #ffffff;
       border: 1px solid #e2e8f0;
@@ -216,46 +216,6 @@
       margin-bottom: 10px;
     }
     .social-banner p {
-      font-size: 0.98rem;
-      color: #475569;
-      margin-bottom: 24px;
-    }
-
-    /* Instagram Embed Two-Column Layout */
-    .ig-layout {
-      display: grid;
-      grid-template-columns: minmax(300px, 400px) 1fr;
-      gap: 40px;
-      align-items: center;
-      max-width: 880px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 8px 24px rgba(11, 34, 64, 0.04);
-    }
-    .ig-embed-wrapper {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-    }
-    .ig-text {
-      text-align: left;
-    }
-    .ig-text .featured-label {
-      color: #c13584;
-      display: block;
-      margin-bottom: 8px;
-    }
-    .ig-text h3 {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.6rem;
-      color: #0b2240;
-      margin-bottom: 14px;
-    }
-    .ig-text p {
       font-size: 0.98rem;
       color: #475569;
       margin-bottom: 24px;
@@ -302,15 +262,6 @@
       color: #94a3b8;
     }
 
-    @media (max-width: 768px) {
-      .ig-layout {
-        grid-template-columns: 1fr;
-        padding: 24px 18px;
-      }
-      .ig-text {
-        text-align: center;
-      }
-    }
     @media (max-width: 640px) {
       .hero h1 {
         font-size: 2.2rem;
@@ -403,19 +354,12 @@
   <!-- Instagram Section -->
   <section id="instagram" class="content-section">
     <h2 class="section-title">Instagram</h2>
-    <p class="section-subtitle">Featured post and latest updates from @hamidghehi.</p>
-    <div class="ig-layout">
-      <div class="ig-embed-wrapper">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DhWMJscSL3P/" data-instgrm-version="14" style="background:#FFF; border:0; border-radius:8px; box-shadow:0 0 1px 0 rgba(0,0,0,0.2); margin: 0 auto; max-width:380px; min-width:280px; padding:0; width:100%;">
-          <a href="https://www.instagram.com/p/DhWMJscSL3P/" target="_blank" rel="noopener">View this post on Instagram</a>
-        </blockquote>
-      </div>
-      <div class="ig-text">
-        <span class="featured-label">Featured Post • @hamidghehi</span>
-        <h3>Follow Along on Instagram</h3>
-        <p>Short videos, behind-the-scenes moments, and community highlights from Richmond Hill. Click on the post to view it directly on Instagram.</p>
-        <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Follow @hamidghehi →</a>
-      </div>
+    <p class="section-subtitle">Latest reels, behind-the-scenes, and community updates.</p>
+    <div class="social-banner">
+      <h3>@hamidghehi</h3>
+      <p>Follow along on Instagram for short videos, local stories, and daily updates.</p>
+      <!-- جای کد خودکار Behold.so یا کد Embed پست‌های اینستاگرام اینجاست -->
+      <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Follow on Instagram →</a>
     </div>
   </section>
 
@@ -432,7 +376,5 @@
     <div class="copyright">© 2026 Hamidreza Kheirkhah Ghehi. All rights reserved.</div>
   </footer>
 
-  <!-- Instagram Embed Script -->
-  <script async src="//www.instagram.com/embed.js"></script>
 </body>
 </html>
