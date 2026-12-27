@@ -20,34 +20,52 @@
       background: #ffffff;
     }
 
-    /* Underneath Layer: 1977 + Scroll Hint (Revealed on Right) */
+    /* Underneath Layer: Dictionary "humanity" + Scroll Hint (Revealed on Right) */
     .reveal-layer {
       position: absolute;
       inset: 0;
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      padding: 40px 8vw;
+      padding: 40px 7vw;
       background: #f9f9f7;
     }
     .reveal-content {
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      max-width: 48vw;
+      align-items: flex-start;
+      text-align: left;
+      max-width: min(40vw, 420px);
     }
-    .birth-year {
+    .dict-word {
       font-family: 'Playfair Display', serif;
-      font-size: clamp(4.5rem, 15vw, 13rem);
+      font-size: clamp(2.8rem, 6.2vw, 5.2rem);
       font-weight: 700;
-      line-height: 0.9;
+      line-height: 1;
       color: #141414;
-      letter-spacing: -4px;
+      letter-spacing: -1.5px;
       user-select: none;
     }
+    .dict-meta {
+      margin-top: 10px;
+      font-size: clamp(0.88rem, 1.3vw, 1.05rem);
+      color: #666;
+      letter-spacing: 0.3px;
+    }
+    .dict-meta em {
+      font-style: italic;
+      color: #444;
+    }
+    .dict-def {
+      margin-top: 14px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 1.55vw, 1.25rem);
+      line-height: 1.5;
+      color: #2b2b2b;
+    }
     .scroll-hint {
-      margin-top: 24px;
+      margin-top: 28px;
       font-size: 0.85rem;
       letter-spacing: 1.8px;
       text-transform: uppercase;
@@ -195,12 +213,15 @@
         -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
         mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 100%);
       }
-      .reveal-layer { padding: 30px 24px 115px; justify-content: center; align-items: flex-end; }
-      .reveal-content { align-items: center; text-align: center; max-width: 100%; }
-      .scroll-hint { margin-top: 18px; font-size: 0.8rem; }
+      .reveal-layer { padding: 30px 24px 110px; justify-content: center; align-items: flex-end; }
+      .reveal-content { align-items: center; text-align: center; max-width: 320px; }
+      .dict-word { font-size: 3rem; }
+      .dict-meta { font-size: 0.85rem; margin-top: 6px; }
+      .dict-def { font-size: 0.98rem; margin-top: 10px; }
+      .scroll-hint { margin-top: 20px; font-size: 0.78rem; }
       @keyframes peelClip {
         0% { clip-path: inset(0 0 0% 0); }
-        100% { clip-path: inset(0 0 40% 0); }
+        100% { clip-path: inset(0 0 42% 0); }
       }
       .paper-roll {
         top: auto; right: 0; left: 0; bottom: 0%;
@@ -220,17 +241,19 @@
       @keyframes moveRoll {
         0%   { bottom: 0%; opacity: 0; transform: translateY(100%) scaleY(0.4); }
         10%  { opacity: 1; transform: translateY(25%) scaleY(0.85); }
-        100% { bottom: 40%; opacity: 1; transform: translateY(50%) scaleY(1); }
+        100% { bottom: 42%; opacity: 1; transform: translateY(50%) scaleY(1); }
       }
     }
   </style>
 </head>
 <body>
   <section id="intro">
-    <!-- Layer Underneath: 1977 & Scroll -->
+    <!-- Layer Underneath: Dictionary "humanity" & Scroll -->
     <div class="reveal-layer">
       <div class="reveal-content">
-        <div class="birth-year">1977</div>
+        <div class="dict-word">humanity</div>
+        <div class="dict-meta">/hyo͞oˈmanədē/ &nbsp;•&nbsp; <em>noun</em></div>
+        <p class="dict-def">compassionate, kind behavior toward others.</p>
         <a href="#main" class="scroll-hint">Scroll to main page ↓</a>
       </div>
     </div>
