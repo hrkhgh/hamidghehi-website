@@ -11,7 +11,7 @@
     body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
 
-    /* Intro Cover with Page Roll / Peel Reveal */
+    /* Intro Cover with Real Paper Roll / Curl Effect */
     #intro {
       position: relative;
       min-height: 100vh;
@@ -28,7 +28,7 @@
       justify-content: flex-end;
       align-items: center;
       padding: 40px 8vw;
-      background: #ffffff;
+      background: #f9f9f7;
     }
     .reveal-content {
       display: flex;
@@ -55,13 +55,13 @@
       border-bottom: 1px solid #bbb;
       padding-bottom: 6px;
       opacity: 0;
-      animation: showHint 0.8s ease 4.4s forwards, bounce 2s ease-in-out 5.2s infinite;
+      animation: showHint 0.8s ease 4.5s forwards, bounce 2s ease-in-out 5.3s infinite;
     }
     .scroll-hint:hover { color: #111; border-color: #111; }
     @keyframes showHint { to { opacity: 1; } }
     @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
-    /* Top Layer: Signature Sheet that Rolls Left */
+    /* Top Layer: Stationary Signature Sheet Clipped from the Right */
     .sig-sheet {
       position: absolute;
       inset: 0;
@@ -71,29 +71,41 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      box-shadow: 18px 0 45px rgba(0, 0, 0, 0.14);
-      animation: rollLeft 1.4s cubic-bezier(0.65, 0, 0.35, 1) 3.2s forwards;
+      clip-path: inset(0 0% 0 0);
+      animation: peelClip 1.5s cubic-bezier(0.65, 0, 0.35, 1) 3.2s forwards;
     }
-    /* Paper curl / tube edge visual */
-    .sig-sheet::after {
-      content: '';
+    @keyframes peelClip {
+      0% { clip-path: inset(0 0% 0 0); }
+      100% { clip-path: inset(0 50% 0 0); }
+    }
+
+    /* 3D Cylindrical Paper Roll moving across the clipped edge */
+    .paper-roll {
       position: absolute;
       top: 0;
-      right: 0;
-      width: 46px;
-      height: 100%;
-      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 55%, rgba(255,255,255,0.9) 85%, rgba(0,0,0,0.12) 100%);
-      opacity: 0;
+      bottom: 0;
+      right: 0%;
+      width: 58px;
+      z-index: 3;
       pointer-events: none;
-      animation: showCurl 1.4s ease 3.2s forwards;
+      opacity: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.08) 0%,
+        #e6e6e2 16%,
+        #ffffff 42%,
+        #f2f2ee 62%,
+        #cfcfca 84%,
+        rgba(0,0,0,0.18) 100%
+      );
+      box-shadow: -14px 0 28px rgba(0,0,0,0.14), 16px 0 32px rgba(0,0,0,0.16);
+      transform: translateX(100%);
+      animation: moveRoll 1.5s cubic-bezier(0.65, 0, 0.35, 1) 3.2s forwards;
     }
-    @keyframes rollLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-52%); }
-    }
-    @keyframes showCurl {
-      0% { opacity: 0; }
-      25%, 100% { opacity: 1; }
+    @keyframes moveRoll {
+      0%   { right: 0%; opacity: 0; transform: translateX(100%) scaleX(0.4); }
+      10%  { opacity: 1; transform: translateX(25%) scaleX(0.85); }
+      100% { right: 50%; opacity: 1; transform: translateX(50%) scaleX(1); }
     }
 
     .sig-svg {
@@ -115,7 +127,7 @@
     @keyframes fillIn { to { fill: #111111; } }
 
     /* Main Site */
-    #main { background: #f4f4f2; position: relative; z-index: 3; }
+    #main { background: #f4f4f2; position: relative; z-index: 4; }
     header { max-width: 1000px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: flex-end; align-items: center; }
     nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
     nav a:hover { color: #111; }
@@ -144,17 +156,35 @@
     .links a { background: rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 6px; font-size: 0.9rem; }
     .copy { font-size: 0.82rem; color: #777; }
 
-    /* Mobile optimization */
+    /* Mobile optimization: Rolls upwards */
     @media (max-width: 640px) {
       header { justify-content: center; }
-      .reveal-layer { padding: 30px 24px; justify-content: center; align-items: flex-end; padding-bottom: 70px; }
+      .reveal-layer { padding: 30px 24px 70px; justify-content: center; align-items: flex-end; }
       .reveal-content { align-items: center; text-align: center; max-width: 100%; }
-      @keyframes rollLeft {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(-48%); }
+      @keyframes peelClip {
+        0% { clip-path: inset(0 0 0% 0); }
+        100% { clip-path: inset(0 0 46% 0); }
       }
-      .sig-sheet { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14); }
-      .sig-sheet::after { display: none; }
+      .paper-roll {
+        top: auto; right: 0; left: 0; bottom: 0%;
+        width: 100%; height: 42px;
+        background: linear-gradient(
+          180deg,
+          rgba(0,0,0,0.08) 0%,
+          #e6e6e2 16%,
+          #ffffff 42%,
+          #f2f2ee 62%,
+          #cfcfca 84%,
+          rgba(0,0,0,0.18) 100%
+        );
+        box-shadow: 0 -10px 22px rgba(0,0,0,0.12), 0 12px 24px rgba(0,0,0,0.15);
+        transform: translateY(100%);
+      }
+      @keyframes moveRoll {
+        0%   { bottom: 0%; opacity: 0; transform: translateY(100%) scaleY(0.4); }
+        10%  { opacity: 1; transform: translateY(25%) scaleY(0.85); }
+        100% { bottom: 46%; opacity: 1; transform: translateY(50%) scaleY(1); }
+      }
     }
   </style>
 </head>
@@ -168,12 +198,15 @@
       </div>
     </div>
 
-    <!-- Top Sheet: Signature that rolls left -->
+    <!-- Top Sheet: Stationary Signature Clipped from Right -->
     <div class="sig-sheet">
       <svg class="sig-svg" viewBox="0 0 980 260">
         <text x="50%" y="62%" text-anchor="middle" class="sig-full">Hamidreza Kheirkhah</text>
       </svg>
     </div>
+
+    <!-- 3D Cylindrical Paper Roll -->
+    <div class="paper-roll"></div>
   </section>
 
   <div id="main">
