@@ -3,107 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hamidreza Kheirkhah Ghehi | Community, Tech & Ideas</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <title>Hamidreza Kheirkhah Ghehi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { background: #f9f8f6; color: #0b2240; font-family: 'Inter', sans-serif; line-height: 1.65; }
+    body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
-    header { max-width: 1100px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .logo { font-size: 0.9rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; }
-    nav { display: flex; gap: 28px; font-size: 0.95rem; font-weight: 500; color: #334155; }
-    nav a:hover { color: #0b2240; }
-    .nav-right { font-size: 0.95rem; font-weight: 500; border-bottom: 1.5px solid #0b2240; padding-bottom: 2px; }
-    .hero { max-width: 960px; margin: 0 auto; padding: 80px 24px 60px; text-align: center; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.1rem; line-height: 1.25; margin-bottom: 24px; }
-    .subtitle { font-size: 1.15rem; color: #475569; max-width: 620px; margin: 0 auto 48px; }
-    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 820px; margin: 0 auto; }
-    .featured-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 36px 28px; box-shadow: 0 12px 30px rgba(11,34,64,0.05); display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-    .featured-label { font-size: 0.78rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; }
-    .label-yt { color: #dc2626; }
-    .label-ig { color: #c13584; }
-    .featured-box h2 { font-family: 'Playfair Display', serif; font-size: 1.65rem; margin-bottom: 12px; }
-    .featured-box p { font-size: 0.96rem; color: #475569; margin-bottom: 26px; }
-    .btn { display: inline-block; background: #0b2240; color: #fff; font-size: 0.95rem; font-weight: 500; padding: 12px 26px; border-radius: 6px; }
-    .btn:hover { background: #1d4ed8; }
-    section.content-section { max-width: 1000px; margin: 0 auto; padding: 70px 24px; border-top: 1px solid #e2e8f0; }
-    .section-title { font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 12px; text-align: center; }
-    .section-subtitle { text-align: center; color: #64748b; margin-bottom: 44px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 28px 24px; }
-    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; margin-bottom: 10px; }
-    .card p { font-size: 0.95rem; color: #475569; }
-    footer { background: #0b2240; color: #fff; text-align: center; padding: 60px 24px; margin-top: 40px; }
-    footer h2 { font-family: 'Playfair Display', serif; font-size: 1.9rem; margin-bottom: 12px; }
-    footer p { color: #cbd5e1; margin-bottom: 24px; }
-    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin-bottom: 32px; }
-    .contact-links a { background: rgba(255,255,255,0.1); padding: 10px 22px; border-radius: 6px; font-size: 0.95rem; }
-    .copyright { font-size: 0.85rem; color: #94a3b8; }
-    @media (max-width: 640px) { .hero h1 { font-size: 2.2rem; } header { flex-direction: column; text-align: center; } nav { gap: 18px; } }
+    header { max-width: 1120px; margin: 0 auto; padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; }
+    nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
+    nav a:hover { color: #111; }
+    .hero { max-width: 1000px; margin: 0 auto; padding: 90px 24px 70px; }
+    .sig-wrap { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 0; animation: write 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; }
+    .signature { font-family: 'Alex Brush', cursive; font-size: 5.5rem; font-weight: 400; color: #111; line-height: 1.15; padding-right: 16px; }
+    @keyframes write { to { max-width: 100%; } }
+    .fade-in { opacity: 0; transform: translateY(14px); animation: fadeUp 0.9s ease forwards; animation-delay: 1.5s; }
+    .fade-in-2 { opacity: 0; transform: translateY(14px); animation: fadeUp 0.9s ease forwards; animation-delay: 1.9s; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .hero-sub { font-size: 1.2rem; color: #333; margin-top: 12px; font-weight: 500; }
+    .hero-desc { font-size: 1rem; color: #666; max-width: 560px; margin-top: 8px; margin-bottom: 42px; }
+    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 680px; }
+    .box { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 28px 24px; transition: transform 0.2s, box-shadow 0.2s; }
+    .box:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
+    .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 8px; }
+    .yt { color: #dc2626; } .ig { color: #c13584; }
+    .box h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
+    .box p { font-size: 0.9rem; color: #555; margin-bottom: 18px; }
+    .btn { display: inline-block; background: #1a1a1a; color: #fff; font-size: 0.88rem; padding: 10px 20px; border-radius: 6px; }
+    .btn:hover { background: #333; }
+    section { max-width: 1000px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #e0e0dc; }
+    .sec-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 30px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card { background: #fff; border: 1px solid #e2e2df; border-radius: 8px; padding: 24px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: #555; }
+    footer { background: #111; color: #fff; text-align: center; padding: 56px 24px; margin-top: 40px; }
+    footer h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; margin-bottom: 10px; }
+    footer p { color: #aaa; margin-bottom: 22px; }
+    .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .links a { background: rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 6px; font-size: 0.9rem; }
+    .copy { font-size: 0.82rem; color: #777; }
+    @media (max-width: 640px) { .signature { font-size: 3.4rem; } header { flex-direction: column; gap: 14px; } }
   </style>
 </head>
 <body>
   <header>
-    <a href="#" class="logo">Hamidreza Kheirkhah</a>
+    <a href="#" class="logo">HG.</a>
     <nav>
-      <a href="#activities">Activities</a>
+      <a href="#focus">Focus</a>
       <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a href="tel:6472890583" class="nav-right">647-289-0583</a>
   </header>
   <main class="hero">
-    <h1>Building Community, Sharing Ideas &amp; Solving Real Problems</h1>
-    <p class="subtitle">Hi, I’m Hamidreza Kheirkhah, based in Richmond Hill, Ontario, Canada. I share practical insights on technology, community initiatives, and everyday progress.</p>
-    <div class="featured-grid">
-      <div class="featured-box">
-        <div>
-          <div class="featured-label label-yt">YouTube • @hamidrezatalks</div>
-          <h2>Watch My Latest Videos</h2>
-          <p>Bilingual videos covering local community stories, engineering, and practical knowledge.</p>
-        </div>
+    <div class="sig-wrap">
+      <h1 class="signature">Hamid Ghehi</h1>
+    </div>
+    <p class="hero-sub fade-in">Community, Technology &amp; Practical Ideas.</p>
+    <p class="hero-desc fade-in">Based in Richmond Hill. Sharing grounded insights on engineering, local initiatives, and everyday progress.</p>
+    <div class="featured-grid fade-in-2">
+      <div class="box">
+        <div class="tag yt">YouTube • @hamidrezatalks</div>
+        <h2>Watch Latest Videos</h2>
+        <p>Bilingual videos on community stories, engineering, and practical knowledge.</p>
         <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener" class="btn">Visit YouTube →</a>
       </div>
-      <div class="featured-box">
-        <div>
-          <div class="featured-label label-ig">Instagram • @hamidghehi</div>
-          <h2>Follow Latest Reels</h2>
-          <p>Short videos, behind-the-scenes moments, and daily updates from the community.</p>
-        </div>
+      <div class="box">
+        <div class="tag ig">Instagram • @hamidghehi</div>
+        <h2>Follow Latest Reels</h2>
+        <p>Short videos, behind-the-scenes moments, and daily updates.</p>
         <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Visit Instagram →</a>
       </div>
     </div>
   </main>
-  <section id="activities" class="content-section">
-    <h2 class="section-title">What I Focus On</h2>
-    <p class="section-subtitle">A quick look at my ongoing work and community involvement.</p>
+  <section id="focus">
+    <h2 class="sec-title">What I Focus On</h2>
     <div class="grid-3">
-      <div class="card">
-        <h3>Community &amp; Civic Service</h3>
-        <p>Active in Richmond Hill neighborhood initiatives, environmental cleanups, tree planting, and local heritage advocacy.</p>
-      </div>
-      <div class="card">
-        <h3>Content &amp; Education</h3>
-        <p>Producing clear, grounded video content on YouTube, Instagram, and LinkedIn to share useful lessons and local stories.</p>
-      </div>
-      <div class="card">
-        <h3>Engineering &amp; Tech</h3>
-        <p>Background in telecommunications and electrical systems, with a focus on practical problem-solving and clean execution.</p>
-      </div>
+      <div class="card"><h3>Community &amp; Civic Service</h3><p>Active in Richmond Hill neighborhood initiatives, cleanups, tree planting, and local advocacy.</p></div>
+      <div class="card"><h3>Content &amp; Education</h3><p>Producing clear, grounded video content on YouTube, Instagram, and LinkedIn.</p></div>
+      <div class="card"><h3>Engineering &amp; Tech</h3><p>Background in telecommunications and electrical systems focused on practical execution.</p></div>
     </div>
   </section>
   <footer id="contact">
     <h2>Let’s Connect</h2>
-    <p>Questions or want to collaborate on a community project?</p>
-    <div class="contact-links">
+    <p>Questions or want to collaborate?</p>
+    <div class="links">
       <a href="tel:6472890583">📞 647-289-0583</a>
       <a href="https://www.linkedin.com/in/hamid-ghehi-csm%C2%AE-79b2564b/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div class="copyright">© 2026 Hamidreza Kheirkhah Ghehi. All rights reserved.</div>
+    <div class="copy">© 2026 Hamidreza Kheirkhah Ghehi. All rights reserved.</div>
   </footer>
 </body>
 </html>
