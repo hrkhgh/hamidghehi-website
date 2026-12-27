@@ -10,19 +10,36 @@
     html { scroll-behavior: smooth; }
     body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
+
+    /* Intro Splash Screen */
+    #intro {
+      position: fixed; inset: 0; z-index: 9999;
+      background: #ffffff;
+      display: flex; justify-content: center; align-items: center;
+      animation: hideIntro 0.8s ease 3.1s forwards;
+    }
+    .intro-wrap {
+      overflow: hidden; white-space: nowrap;
+      max-width: 0;
+      animation: write 2.1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s forwards;
+    }
+    .intro-sig {
+      font-family: 'Alex Brush', cursive;
+      font-size: clamp(4rem, 11vw, 8.5rem);
+      font-weight: 400; color: #111;
+      line-height: 1.25; padding: 0 24px;
+    }
+    @keyframes write { to { max-width: 100%; } }
+    @keyframes hideIntro { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+    /* Main Site */
     header { max-width: 1120px; margin: 0 auto; padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; }
     nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
     nav a:hover { color: #111; }
-    .hero { max-width: 1000px; margin: 0 auto; padding: 90px 24px 70px; }
-    .sig-wrap { display: inline-block; overflow: hidden; white-space: nowrap; max-width: 0; animation: write 2.2s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; }
-    .signature { font-family: 'Alex Brush', cursive; font-size: 5.5rem; font-weight: 400; color: #111; line-height: 1.15; padding-right: 16px; }
-    @keyframes write { to { max-width: 100%; } }
-    .fade-in { opacity: 0; transform: translateY(14px); animation: fadeUp 0.9s ease forwards; animation-delay: 1.5s; }
-    .fade-in-2 { opacity: 0; transform: translateY(14px); animation: fadeUp 0.9s ease forwards; animation-delay: 1.9s; }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-    .hero-sub { font-size: 1.2rem; color: #333; margin-top: 12px; font-weight: 500; }
-    .hero-desc { font-size: 1rem; color: #666; max-width: 560px; margin-top: 8px; margin-bottom: 42px; }
+    .hero { max-width: 1000px; margin: 0 auto; padding: 80px 24px 70px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 16px; }
+    .hero-desc { font-size: 1.05rem; color: #555; max-width: 580px; margin-bottom: 42px; }
     .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 680px; }
     .box { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 28px 24px; transition: transform 0.2s, box-shadow 0.2s; }
     .box:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
@@ -44,10 +61,15 @@
     .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .links a { background: rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 6px; font-size: 0.9rem; }
     .copy { font-size: 0.82rem; color: #777; }
-    @media (max-width: 640px) { .signature { font-size: 3.4rem; } header { flex-direction: column; gap: 14px; } }
+    @media (max-width: 640px) { header { flex-direction: column; gap: 14px; } }
   </style>
 </head>
 <body>
+  <div id="intro">
+    <div class="intro-wrap">
+      <div class="intro-sig">Hamid Ghehi</div>
+    </div>
+  </div>
   <header>
     <a href="#" class="logo">HG.</a>
     <nav>
@@ -58,12 +80,9 @@
     </nav>
   </header>
   <main class="hero">
-    <div class="sig-wrap">
-      <h1 class="signature">Hamid Ghehi</h1>
-    </div>
-    <p class="hero-sub fade-in">Community, Technology &amp; Practical Ideas.</p>
-    <p class="hero-desc fade-in">Based in Richmond Hill. Sharing grounded insights on engineering, local initiatives, and everyday progress.</p>
-    <div class="featured-grid fade-in-2">
+    <h1>Community, Technology &amp; Practical Ideas.</h1>
+    <p class="hero-desc">Hi, I’m Hamidreza Kheirkhah Ghehi—based in Richmond Hill. Sharing grounded insights on engineering, local initiatives, and everyday progress.</p>
+    <div class="featured-grid">
       <div class="box">
         <div class="tag yt">YouTube • @hamidrezatalks</div>
         <h2>Watch Latest Videos</h2>
