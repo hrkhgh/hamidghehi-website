@@ -4,45 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hamidreza Kheirkhah Ghehi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
 
-    /* Intro Splash Screen - Real Stroke Drawing */
+    /* Intro Splash Screen */
     #intro {
       position: fixed; inset: 0; z-index: 9999;
       background: #ffffff;
       display: flex; justify-content: center; align-items: center;
       padding: 20px;
-      animation: hideIntro 0.8s ease 4.1s forwards;
+      animation: hideIntro 0.8s ease 4.3s forwards;
     }
     .sig-svg {
-      width: min(92vw, 900px);
+      width: min(94vw, 960px);
       height: auto;
       overflow: visible;
     }
-    .sig-text {
-      font-family: 'Great Vibes', cursive;
-      font-size: 98px;
+    /* Custom H strokes matching your handwriting */
+    .h-stroke {
+      fill: none;
+      stroke: #111111;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 450;
+      stroke-dashoffset: 450;
+    }
+    .h-left   { animation: draw 0.7s ease 0.2s forwards; }
+    .h-right  { animation: draw 0.7s ease 0.55s forwards; }
+    .h-cross  { animation: draw 0.9s ease 0.9s forwards; }
+
+    /* Rest of the name matching the same thin, elongated style */
+    .sig-rest {
+      font-family: 'Mrs Saint Delafield', cursive;
+      font-size: 132px;
       fill: transparent;
       stroke: #111111;
-      stroke-width: 1.4;
+      stroke-width: 1.1;
       stroke-dasharray: 1200;
       stroke-dashoffset: 1200;
-      animation: drawText 2.8s cubic-bezier(0.35, 0, 0.25, 1) 0.2s forwards, fillText 0.6s ease 2.6s forwards;
+      animation: draw 2.4s cubic-bezier(0.35, 0, 0.25, 1) 1.15s forwards, fillIn 0.5s ease 3.2s forwards;
     }
-    @keyframes drawText {
-      to { stroke-dashoffset: 0; }
-    }
-    @keyframes fillText {
-      to { fill: #111111; }
-    }
-    @keyframes hideIntro {
-      to { opacity: 0; visibility: hidden; pointer-events: none; }
-    }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fillIn { to { fill: #111111; } }
+    @keyframes hideIntro { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 
     /* Main Site */
     header { max-width: 1120px; margin: 0 auto; padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; }
@@ -78,8 +87,13 @@
 </head>
 <body>
   <div id="intro">
-    <svg class="sig-svg" viewBox="0 0 920 180">
-      <text x="50%" y="62%" text-anchor="middle" class="sig-text">Hamidreza Kheirkhah</text>
+    <svg class="sig-svg" viewBox="0 0 980 260">
+      <!-- Custom H from your handwriting -->
+      <path class="h-stroke h-left"  d="M115 48 C108 110, 96 175, 82 225" />
+      <path class="h-stroke h-right" d="M168 56 C158 112, 146 170, 134 218" />
+      <path class="h-stroke h-cross" d="M72 138 C165 118, 255 104, 345 96" />
+      <!-- Matching elongated signature text -->
+      <text x="158" y="182" class="sig-rest">amidreza Kheirkhah</text>
     </svg>
   </div>
   <header>
