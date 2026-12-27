@@ -11,7 +11,7 @@
     body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
 
-    /* Intro Cover Section (Stays until user scrolls or clicks) */
+    /* Intro Cover Section */
     #intro {
       position: relative;
       min-height: 100vh;
@@ -22,11 +22,7 @@
       align-items: center;
       padding: 20px;
     }
-    .sig-svg {
-      width: min(94vw, 960px);
-      height: auto;
-      overflow: visible;
-    }
+    .sig-svg { width: min(94vw, 960px); height: auto; overflow: visible; }
     .sig-full {
       font-family: 'Mrs Saint Delafield', cursive;
       font-size: 132px;
@@ -41,39 +37,31 @@
     @keyframes fillIn { to { fill: #111111; } }
 
     .scroll-hint {
-      position: absolute;
-      bottom: 36px;
-      font-size: 0.85rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #666;
-      opacity: 0;
+      position: absolute; bottom: 36px;
+      font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: #666; opacity: 0;
       animation: showHint 0.8s ease 3.1s forwards, bounce 2s ease-in-out 3.9s infinite;
     }
     .scroll-hint:hover { color: #111; }
     @keyframes showHint { to { opacity: 1; } }
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
-    }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
     /* Main Site */
     #main { background: #f4f4f2; }
-    header { max-width: 1120px; margin: 0 auto; padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; }
-    .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; }
+    header { max-width: 1000px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: flex-end; align-items: center; }
     nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
     nav a:hover { color: #111; }
-    .hero { max-width: 1000px; margin: 0 auto; padding: 80px 24px 70px; }
-    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.2; margin-bottom: 16px; }
-    .hero-desc { font-size: 1.05rem; color: #555; max-width: 580px; margin-bottom: 42px; }
-    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; max-width: 680px; }
-    .box { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 28px 24px; transition: transform 0.2s, box-shadow 0.2s; }
+    .hero { max-width: 1000px; margin: 0 auto; padding: 64px 24px 70px; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 4.6vw, 3.1rem); line-height: 1.2; margin-bottom: 16px; }
+    .hero-desc { font-size: 1.05rem; color: #555; max-width: 640px; margin-bottom: 44px; }
+    .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; width: 100%; }
+    .box { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
     .box:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
     .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 8px; }
-    .yt { color: #dc2626; } .ig { color: #c13584; }
-    .box h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 8px; }
-    .box p { font-size: 0.9rem; color: #555; margin-bottom: 18px; }
-    .btn { display: inline-block; background: #1a1a1a; color: #fff; font-size: 0.88rem; padding: 10px 20px; border-radius: 6px; }
+    .yt { color: #dc2626; } .ig { color: #c13584; } .li { color: #0a66c2; }
+    .box h2 { font-family: 'Playfair Display', serif; font-size: 1.38rem; margin-bottom: 8px; }
+    .box p { font-size: 0.9rem; color: #555; margin-bottom: 22px; }
+    .btn { display: inline-block; align-self: flex-start; background: #1a1a1a; color: #fff; font-size: 0.88rem; padding: 10px 20px; border-radius: 6px; }
     .btn:hover { background: #333; }
     section.content { max-width: 1000px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #e0e0dc; }
     .sec-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 30px; }
@@ -87,7 +75,7 @@
     .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .links a { background: rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 6px; font-size: 0.9rem; }
     .copy { font-size: 0.82rem; color: #777; }
-    @media (max-width: 640px) { header { flex-direction: column; gap: 14px; } }
+    @media (max-width: 640px) { header { justify-content: center; } }
   </style>
 </head>
 <body>
@@ -100,7 +88,6 @@
 
   <div id="main">
     <header>
-      <a href="#intro" class="logo">HG.</a>
       <nav>
         <a href="#focus">Focus</a>
         <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
@@ -109,20 +96,32 @@
       </nav>
     </header>
     <main class="hero">
-      <h1>Community, Technology &amp; Practical Ideas.</h1>
+      <h1>Engineering, Community &amp; Growth.</h1>
       <p class="hero-desc">Hi, I’m Hamidreza Kheirkhah Ghehi—based in Richmond Hill. Sharing grounded insights on engineering, local initiatives, and everyday progress.</p>
       <div class="featured-grid">
         <div class="box">
-          <div class="tag yt">YouTube • @hamidrezatalks</div>
-          <h2>Watch Latest Videos</h2>
-          <p>Bilingual videos on community stories, engineering, and practical knowledge.</p>
+          <div>
+            <div class="tag yt">YouTube • @hamidrezatalks</div>
+            <h2>Watch Latest Videos</h2>
+            <p>Bilingual videos on community stories, engineering, and practical knowledge.</p>
+          </div>
           <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener" class="btn">Visit YouTube →</a>
         </div>
         <div class="box">
-          <div class="tag ig">Instagram • @hamidghehi</div>
-          <h2>Follow Latest Reels</h2>
-          <p>Short videos, behind-the-scenes moments, and daily updates.</p>
+          <div>
+            <div class="tag ig">Instagram • @hamidghehi</div>
+            <h2>Follow Latest Reels</h2>
+            <p>Short videos, behind-the-scenes moments, and daily updates.</p>
+          </div>
           <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Visit Instagram →</a>
+        </div>
+        <div class="box">
+          <div>
+            <div class="tag li">LinkedIn • Connect</div>
+            <h2>Professional Network</h2>
+            <p>Career milestones, technical perspectives, and project updates.</p>
+          </div>
+          <a href="https://www.linkedin.com/in/hamid-ghehi-csm%C2%AE-79b2564b/" target="_blank" rel="noopener" class="btn">Visit LinkedIn →</a>
         </div>
       </div>
     </main>
