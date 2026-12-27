@@ -17,37 +17,22 @@
       background: #ffffff;
       display: flex; justify-content: center; align-items: center;
       padding: 20px;
-      animation: hideIntro 0.8s ease 4.5s forwards;
+      animation: hideIntro 0.8s ease 4.1s forwards;
     }
     .sig-svg {
       width: min(94vw, 960px);
       height: auto;
       overflow: visible;
     }
-    /* Custom H strokes matching your exact handwriting */
-    .h-stroke {
-      fill: none;
-      stroke: #111111;
-      stroke-width: 4.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-dasharray: 500;
-      stroke-dashoffset: 500;
-    }
-    .h-left   { animation: draw 0.65s ease 0.2s forwards; }
-    .h-cross  { stroke-width: 4.2; animation: draw 0.85s ease 0.6s forwards; }
-    .h-right  { animation: draw 0.75s ease 1.1s forwards; }
-
-    /* Rest of the name */
-    .sig-rest {
+    .sig-full {
       font-family: 'Mrs Saint Delafield', cursive;
       font-size: 132px;
       fill: transparent;
       stroke: #111111;
       stroke-width: 1.1;
-      stroke-dasharray: 1200;
-      stroke-dashoffset: 1200;
-      animation: draw 2.4s cubic-bezier(0.35, 0, 0.25, 1) 1.4s forwards, fillIn 0.5s ease 3.4s forwards;
+      stroke-dasharray: 1400;
+      stroke-dashoffset: 1400;
+      animation: draw 2.7s cubic-bezier(0.35, 0, 0.25, 1) 0.2s forwards, fillIn 0.55s ease 2.6s forwards;
     }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fillIn { to { fill: #111111; } }
@@ -88,10 +73,7 @@
 <body>
   <div id="intro">
     <svg class="sig-svg" viewBox="0 0 980 260">
-      <path class="h-stroke h-left"  d="M150 38 C138 100, 126 165, 114 222" />
-      <path class="h-stroke h-cross" d="M22 92 C110 98, 220 105, 360 112" />
-      <path class="h-stroke h-right" d="M126 98 C178 104, 198 118, 194 150 C190 175, 180 202, 170 226" />
-      <text x="196" y="198" class="sig-rest">amidreza Kheirkhah</text>
+      <text x="50%" y="62%" text-anchor="middle" class="sig-full">Hamidreza Kheirkhah</text>
     </svg>
   </div>
   <header>
