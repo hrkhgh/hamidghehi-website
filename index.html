@@ -11,13 +11,16 @@
     body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
 
-    /* Intro Splash Screen */
+    /* Intro Cover Section (Stays until user scrolls or clicks) */
     #intro {
-      position: fixed; inset: 0; z-index: 9999;
+      position: relative;
+      min-height: 100vh;
       background: #ffffff;
-      display: flex; justify-content: center; align-items: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
       padding: 20px;
-      animation: hideIntro 0.8s ease 4.1s forwards;
     }
     .sig-svg {
       width: min(94vw, 960px);
@@ -36,9 +39,26 @@
     }
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fillIn { to { fill: #111111; } }
-    @keyframes hideIntro { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #666;
+      opacity: 0;
+      animation: showHint 0.8s ease 3.1s forwards, bounce 2s ease-in-out 3.9s infinite;
+    }
+    .scroll-hint:hover { color: #111; }
+    @keyframes showHint { to { opacity: 1; } }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(6px); }
+    }
 
     /* Main Site */
+    #main { background: #f4f4f2; }
     header { max-width: 1120px; margin: 0 auto; padding: 30px 24px; display: flex; justify-content: space-between; align-items: center; }
     .logo { font-weight: 700; font-size: 1.15rem; letter-spacing: 1px; }
     nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
@@ -55,7 +75,7 @@
     .box p { font-size: 0.9rem; color: #555; margin-bottom: 18px; }
     .btn { display: inline-block; background: #1a1a1a; color: #fff; font-size: 0.88rem; padding: 10px 20px; border-radius: 6px; }
     .btn:hover { background: #333; }
-    section { max-width: 1000px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #e0e0dc; }
+    section.content { max-width: 1000px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #e0e0dc; }
     .sec-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 30px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
     .card { background: #fff; border: 1px solid #e2e2df; border-radius: 8px; padding: 24px; }
@@ -71,56 +91,60 @@
   </style>
 </head>
 <body>
-  <div id="intro">
+  <section id="intro">
     <svg class="sig-svg" viewBox="0 0 980 260">
       <text x="50%" y="62%" text-anchor="middle" class="sig-full">Hamidreza Kheirkhah</text>
     </svg>
-  </div>
-  <header>
-    <a href="#" class="logo">HG.</a>
-    <nav>
-      <a href="#focus">Focus</a>
-      <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
-  <main class="hero">
-    <h1>Community, Technology &amp; Practical Ideas.</h1>
-    <p class="hero-desc">Hi, I’m Hamidreza Kheirkhah Ghehi—based in Richmond Hill. Sharing grounded insights on engineering, local initiatives, and everyday progress.</p>
-    <div class="featured-grid">
-      <div class="box">
-        <div class="tag yt">YouTube • @hamidrezatalks</div>
-        <h2>Watch Latest Videos</h2>
-        <p>Bilingual videos on community stories, engineering, and practical knowledge.</p>
-        <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener" class="btn">Visit YouTube →</a>
-      </div>
-      <div class="box">
-        <div class="tag ig">Instagram • @hamidghehi</div>
-        <h2>Follow Latest Reels</h2>
-        <p>Short videos, behind-the-scenes moments, and daily updates.</p>
-        <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Visit Instagram →</a>
-      </div>
-    </div>
-  </main>
-  <section id="focus">
-    <h2 class="sec-title">What I Focus On</h2>
-    <div class="grid-3">
-      <div class="card"><h3>Community &amp; Civic Service</h3><p>Active in Richmond Hill neighborhood initiatives, cleanups, tree planting, and local advocacy.</p></div>
-      <div class="card"><h3>Content &amp; Education</h3><p>Producing clear, grounded video content on YouTube, Instagram, and LinkedIn.</p></div>
-      <div class="card"><h3>Engineering &amp; Tech</h3><p>Background in telecommunications and electrical systems focused on practical execution.</p></div>
-    </div>
+    <a href="#main" class="scroll-hint">Scroll to main page ↓</a>
   </section>
-  <footer id="contact">
-    <h2>Let’s Connect</h2>
-    <p>Questions or want to collaborate?</p>
-    <div class="links">
-      <a href="tel:6472890583">📞 647-289-0583</a>
-      <a href="https://www.linkedin.com/in/hamid-ghehi-csm%C2%AE-79b2564b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <div class="copy">© 2026 Hamidreza Kheirkhah Ghehi. All rights reserved.</div>
-  </footer>
+
+  <div id="main">
+    <header>
+      <a href="#intro" class="logo">HG.</a>
+      <nav>
+        <a href="#focus">Focus</a>
+        <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main class="hero">
+      <h1>Community, Technology &amp; Practical Ideas.</h1>
+      <p class="hero-desc">Hi, I’m Hamidreza Kheirkhah Ghehi—based in Richmond Hill. Sharing grounded insights on engineering, local initiatives, and everyday progress.</p>
+      <div class="featured-grid">
+        <div class="box">
+          <div class="tag yt">YouTube • @hamidrezatalks</div>
+          <h2>Watch Latest Videos</h2>
+          <p>Bilingual videos on community stories, engineering, and practical knowledge.</p>
+          <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener" class="btn">Visit YouTube →</a>
+        </div>
+        <div class="box">
+          <div class="tag ig">Instagram • @hamidghehi</div>
+          <h2>Follow Latest Reels</h2>
+          <p>Short videos, behind-the-scenes moments, and daily updates.</p>
+          <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener" class="btn">Visit Instagram →</a>
+        </div>
+      </div>
+    </main>
+    <section id="focus" class="content">
+      <h2 class="sec-title">What I Focus On</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Community &amp; Civic Service</h3><p>Active in Richmond Hill neighborhood initiatives, cleanups, tree planting, and local advocacy.</p></div>
+        <div class="card"><h3>Content &amp; Education</h3><p>Producing clear, grounded video content on YouTube, Instagram, and LinkedIn.</p></div>
+        <div class="card"><h3>Engineering &amp; Tech</h3><p>Background in telecommunications and electrical systems focused on practical execution.</p></div>
+      </div>
+    </section>
+    <footer id="contact">
+      <h2>Let’s Connect</h2>
+      <p>Questions or want to collaborate?</p>
+      <div class="links">
+        <a href="tel:6472890583">📞 647-289-0583</a>
+        <a href="https://www.linkedin.com/in/hamid-ghehi-csm%C2%AE-79b2564b/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@hamidrezatalks" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/hamidghehi/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="copy">© 2026 Hamidreza Kheirkhah Ghehi. All rights reserved.</div>
+    </footer>
+  </div>
 </body>
 </html>
