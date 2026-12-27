@@ -126,8 +126,33 @@
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fillIn { to { fill: #111111; } }
 
-    /* Main Site */
-    #main { background: #f4f4f2; position: relative; z-index: 4; }
+    /* Main Site with Faded Right Background Portrait */
+    #main {
+      background: #f4f4f2;
+      position: relative;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .hero-bg-photo {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(55vw, 680px);
+      height: 100%;
+      max-height: 920px;
+      background: url('web%20pic.jpg') no-repeat right top / cover;
+      opacity: 0.14;
+      filter: grayscale(100%) contrast(1.05);
+      pointer-events: none;
+      z-index: 0;
+      -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,1) 38%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to left, rgba(0,0,0,1) 38%, rgba(0,0,0,0) 100%);
+    }
+    header, main.hero, section.content, footer {
+      position: relative;
+      z-index: 1;
+    }
+
     header { max-width: 1000px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: flex-end; align-items: center; }
     nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
     nav a:hover { color: #111; }
@@ -135,7 +160,7 @@
     .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.1rem, 4.6vw, 3.1rem); line-height: 1.2; margin-bottom: 18px; }
     .hero-desc { font-size: 1.05rem; color: #555; max-width: 680px; line-height: 1.85; margin-bottom: 44px; }
     .featured-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; width: 100%; }
-    .box { background: #fff; border: 1px solid #e2e2df; border-radius: 10px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
+    .box { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(2px); border: 1px solid #e2e2df; border-radius: 10px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, box-shadow 0.2s; }
     .box:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
     .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 8px; }
     .yt { color: #dc2626; } .ig { color: #c13584; } .li { color: #0a66c2; }
@@ -146,7 +171,7 @@
     section.content { max-width: 1000px; margin: 0 auto; padding: 64px 24px; border-top: 1px solid #e0e0dc; }
     .sec-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 30px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
-    .card { background: #fff; border: 1px solid #e2e2df; border-radius: 8px; padding: 24px; }
+    .card { background: rgba(255, 255, 255, 0.94); border: 1px solid #e2e2df; border-radius: 8px; padding: 24px; }
     .card h3 { font-size: 1.1rem; margin-bottom: 8px; }
     .card p { font-size: 0.92rem; color: #555; }
     footer { background: #111; color: #fff; text-align: center; padding: 56px 24px; margin-top: 40px; }
@@ -159,6 +184,7 @@
     /* Mobile optimization: Rolls upwards with safe bottom spacing */
     @media (max-width: 640px) {
       header { justify-content: center; }
+      .hero-bg-photo { width: 100%; opacity: 0.09; -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 95%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 25%, rgba(0,0,0,0) 95%); }
       .reveal-layer { padding: 30px 24px 115px; justify-content: center; align-items: flex-end; }
       .reveal-content { align-items: center; text-align: center; max-width: 100%; }
       .scroll-hint { margin-top: 18px; font-size: 0.8rem; }
@@ -211,6 +237,7 @@
   </section>
 
   <div id="main">
+    <div class="hero-bg-photo" aria-hidden="true"></div>
     <header>
       <nav>
         <a href="#focus">Focus</a>
