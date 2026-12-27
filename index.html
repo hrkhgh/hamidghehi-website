@@ -24,11 +24,11 @@
       height: auto;
       overflow: visible;
     }
-    /* Custom H strokes matching your handwriting */
+    /* Custom H strokes matched to the filled font weight */
     .h-stroke {
       fill: none;
       stroke: #111111;
-      stroke-width: 2.6;
+      stroke-width: 5.2;
       stroke-linecap: round;
       stroke-linejoin: round;
       stroke-dasharray: 450;
@@ -36,9 +36,9 @@
     }
     .h-left   { animation: draw 0.7s ease 0.2s forwards; }
     .h-right  { animation: draw 0.7s ease 0.55s forwards; }
-    .h-cross  { animation: draw 0.9s ease 0.9s forwards; }
+    .h-cross  { stroke-width: 4.2; animation: draw 0.9s ease 0.9s forwards; }
 
-    /* Rest of the name matching the same thin, elongated style */
+    /* Rest of the name */
     .sig-rest {
       font-family: 'Mrs Saint Delafield', cursive;
       font-size: 132px;
@@ -88,11 +88,9 @@
 <body>
   <div id="intro">
     <svg class="sig-svg" viewBox="0 0 980 260">
-      <!-- Custom H from your handwriting -->
       <path class="h-stroke h-left"  d="M115 48 C108 110, 96 175, 82 225" />
       <path class="h-stroke h-right" d="M168 56 C158 112, 146 170, 134 218" />
       <path class="h-stroke h-cross" d="M72 138 C165 118, 255 104, 345 96" />
-      <!-- Matching elongated signature text -->
       <text x="158" y="182" class="sig-rest">amidreza Kheirkhah</text>
     </svg>
   </div>
