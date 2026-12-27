@@ -13,14 +13,14 @@
 
     /* Intro Cover Section */
     #intro {
-      position: relative;
       min-height: 100vh;
+      min-height: 100dvh;
       background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 20px 20px 60px;
     }
     .sig-svg { width: min(94vw, 960px); height: auto; overflow: visible; }
     .sig-full {
@@ -37,7 +37,7 @@
     @keyframes fillIn { to { fill: #111111; } }
 
     .scroll-hint {
-      position: absolute; bottom: 36px;
+      margin-top: 28px;
       font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
       color: #666; opacity: 0;
       animation: showHint 0.8s ease 3.1s forwards, bounce 2s ease-in-out 3.9s infinite;
@@ -75,7 +75,7 @@
     .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .links a { background: rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 6px; font-size: 0.9rem; }
     .copy { font-size: 0.82rem; color: #777; }
-    @media (max-width: 640px) { header { justify-content: center; } }
+    @media (max-width: 640px) { header { justify-content: center; } .scroll-hint { margin-top: 18px; font-size: 0.78rem; } }
   </style>
 </head>
 <body>
