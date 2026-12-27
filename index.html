@@ -4,25 +4,103 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hamidreza Kheirkhah Ghehi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
 - { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { background: #f4f4f2; color: #1a1a1a; font-family: 'Inter', sans-serif; line-height: 1.6; }
     a { color: inherit; text-decoration: none; }
 
-    /* Intro Cover Section */
+    /* Intro Cover with Page Roll / Peel Reveal */
     #intro {
+      position: relative;
       min-height: 100vh;
       min-height: 100dvh;
+      overflow: hidden;
       background: #ffffff;
+    }
+
+    /* Underneath Layer: 1977 + Scroll Hint (Revealed on Right) */
+    .reveal-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 40px 8vw;
+      background: #ffffff;
+    }
+    .reveal-content {
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      max-width: 48vw;
+    }
+    .birth-year {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4.5rem, 15vw, 13rem);
+      font-weight: 700;
+      line-height: 0.9;
+      color: #141414;
+      letter-spacing: -4px;
+      user-select: none;
+    }
+    .scroll-hint {
+      margin-top: 24px;
+      font-size: 0.85rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #555;
+      border-bottom: 1px solid #bbb;
+      padding-bottom: 6px;
+      opacity: 0;
+      animation: showHint 0.8s ease 4.4s forwards, bounce 2s ease-in-out 5.2s infinite;
+    }
+    .scroll-hint:hover { color: #111; border-color: #111; }
+    @keyframes showHint { to { opacity: 1; } }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    /* Top Layer: Signature Sheet that Rolls Left */
+    .sig-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: #ffffff;
+      display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 20px 60px;
+      padding: 20px;
+      box-shadow: 18px 0 45px rgba(0, 0, 0, 0.14);
+      animation: rollLeft 1.4s cubic-bezier(0.65, 0, 0.35, 1) 3.2s forwards;
     }
-    .sig-svg { width: min(94vw, 960px); height: auto; overflow: visible; }
+    /* Paper curl / tube edge visual */
+    .sig-sheet::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46px;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 55%, rgba(255,255,255,0.9) 85%, rgba(0,0,0,0.12) 100%);
+      opacity: 0;
+      pointer-events: none;
+      animation: showCurl 1.4s ease 3.2s forwards;
+    }
+    @keyframes rollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-52%); }
+    }
+    @keyframes showCurl {
+      0% { opacity: 0; }
+      25%, 100% { opacity: 1; }
+    }
+
+    .sig-svg {
+      width: min(94vw, 960px);
+      height: auto;
+      overflow: visible;
+    }
     .sig-full {
       font-family: 'Mrs Saint Delafield', cursive;
       font-size: 132px;
@@ -36,18 +114,8 @@
     @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes fillIn { to { fill: #111111; } }
 
-    .scroll-hint {
-      margin-top: 28px;
-      font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
-      color: #666; opacity: 0;
-      animation: showHint 0.8s ease 3.1s forwards, bounce 2s ease-in-out 3.9s infinite;
-    }
-    .scroll-hint:hover { color: #111; }
-    @keyframes showHint { to { opacity: 1; } }
-    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-
     /* Main Site */
-    #main { background: #f4f4f2; }
+    #main { background: #f4f4f2; position: relative; z-index: 3; }
     header { max-width: 1000px; margin: 0 auto; padding: 32px 24px; display: flex; justify-content: flex-end; align-items: center; }
     nav { display: flex; gap: 28px; font-size: 0.92rem; color: #555; }
     nav a:hover { color: #111; }
@@ -75,15 +143,37 @@
     .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
     .links a { background: rgba(255,255,255,0.1); padding: 9px 18px; border-radius: 6px; font-size: 0.9rem; }
     .copy { font-size: 0.82rem; color: #777; }
-    @media (max-width: 640px) { header { justify-content: center; } .scroll-hint { margin-top: 18px; font-size: 0.78rem; } }
+
+    /* Mobile optimization */
+    @media (max-width: 640px) {
+      header { justify-content: center; }
+      .reveal-layer { padding: 30px 24px; justify-content: center; align-items: flex-end; padding-bottom: 70px; }
+      .reveal-content { align-items: center; text-align: center; max-width: 100%; }
+      @keyframes rollLeft {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-48%); }
+      }
+      .sig-sheet { box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14); }
+      .sig-sheet::after { display: none; }
+    }
   </style>
 </head>
 <body>
   <section id="intro">
-    <svg class="sig-svg" viewBox="0 0 980 260">
-      <text x="50%" y="62%" text-anchor="middle" class="sig-full">Hamidreza Kheirkhah</text>
-    </svg>
-    <a href="#main" class="scroll-hint">Scroll to main page ↓</a>
+    <!-- Layer Underneath: 1977 & Scroll -->
+    <div class="reveal-layer">
+      <div class="reveal-content">
+        <div class="birth-year">1977</div>
+        <a href="#main" class="scroll-hint">Scroll to main page ↓</a>
+      </div>
+    </div>
+
+    <!-- Top Sheet: Signature that rolls left -->
+    <div class="sig-sheet">
+      <svg class="sig-svg" viewBox="0 0 980 260">
+        <text x="50%" y="62%" text-anchor="middle" class="sig-full">Hamidreza Kheirkhah</text>
+      </svg>
+    </div>
   </section>
 
   <div id="main">
